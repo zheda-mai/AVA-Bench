@@ -1,311 +1,362 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="description"
-        content="AVA-Bench: Atomic Visual Ability Benchmark for Vision Foundation Models">
-  <meta name="keywords" content="ViT PEFT">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AVA-Bench: Atomic Visual Ability Benchmark for Vision Foundation Models</title>
-
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'G-PYVRSFMDRL');
-  </script>
-
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
-  <link rel="stylesheet" href="./static/css/bulma.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
-  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="./static/css/index.css">
-  <!--<link rel="icon" href="./static/images/favicon.svg">-->
-  
-  <link rel="icon" href="data:image/svg+xml, <svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📜</text></svg>">
-
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script defer src="./static/js/fontawesome.all.min.js"></script>
-  <script src="./static/js/bulma-carousel.min.js"></script>
-  <script src="./static/js/bulma-slider.min.js"></script>
-  <script src="./static/js/index.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AVA-Bench | CVPR 2026</title>
+  <meta name="description" content="AVA-Bench: Atomic Visual Ability Benchmark for Vision Foundation Models (CVPR 2026)." />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="logo" href="#top">AVA-Bench</a>
+      <nav class="nav">
+        <a href="#highlight">Highlight</a>
+        <a href="#motivation">Motivation</a>
+        <a href="#benchmark">Benchmark</a>
+        <a href="#pipeline">Pipeline</a>
+        <a href="#findings">Findings</a>
+        <a href="#insights">Insights</a>
+      </nav>
+    </div>
+  </header>
 
-<section class="hero">
-  <div class="hero-body">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered">
-        <div class="column has-text-centered">
-          <h1 class="title is-1 publication-title">
-            AVA-Bench: <u>A</u>tomic <u>V</u>isual <u>A</u>bility Benchmark for Vision Foundation Models
-          </h1>
-          <!---<h1  style="color:#7d3c98;font-size: 1.875em;font-weight: bold;">
-              arxiv'25
-          </h1> --->
-          <br>
-          <div class="is-size-6 publication-authors">
-            <span class="author-block">
-              <a href="https://zheda-mai.github.io/">Zheda Mai</a><sup>1*</sup>,
-            </span>
-            <span class="author-block">
-              <a href="https://arpita-chowdhury-osu.github.io/">Arpita Chowdhury</a><sup>1*</sup>,<br>
-            </span>
-          </div>
-          <div class="is-size-6 publication-authors">
-            <span class="author-block">
-              <a href="">Zihe Wang</a><sup>1</sup>,
-            </span>
-            <span class="author-block">
-              <a href="">Sooyoung Jeon</a><sup>1</sup>,
-            </span>
-            <span class="author-block">
-              <a href="">Lemeng Wang</a><sup>1</sup>,
-            </span>            
-            <span class="author-block">
-              <a href="">Jiacheng Hou</a><sup>1</sup>,
-            </span>
-<!--             <span class="author-block">
-              <a href="https://heendung.github.io/">Jihyung Kil</a><sup>2</sup>,
-            </span> -->
-            <span class="author-block">
-              <a href="https://sites.google.com/view/wei-lun-harry-chao?pli=1">Wei-Lun Chao</a><sup>1</sup>
-            </span> 
-          </div>
+  <main id="top" class="wrap">
+    <section class="hero">
+      <p class="venue">CVPR 2026</p>
+      <h1>AVA-Bench: Atomic Visual Ability Benchmark for Vision Foundation Models</h1>
 
-          <div class="is-size-5 publication-authors">
-            <span class="author-block"><sup>1</sup>The Ohio State University,</span>
-<!--             <span class="author-block"><sup>2</sup>Adobe Research</span> -->
-          </div>
+      <p class="authors authors-large">
+        <a href="https://zheda-mai.github.io/" target="_blank" rel="noopener noreferrer">Zheda Mai</a><sup>*1</sup>,
+        <a href="https://arpita-chowdhury-osu.github.io/" target="_blank" rel="noopener noreferrer">Arpita Chowdhury</a><sup>*1</sup>,
+        <a href="https://scholar.google.com/citations?user=zSdvjmUAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Zihe Wang</a><sup>*1</sup>,
+        <a href="https://jeonso0907.github.io/" target="_blank" rel="noopener noreferrer">Sooyoung Jeon</a><sup>1</sup>,
+        <a href="https://florawlm.github.io/Lemeng-Wang-Personal-Website/" target="_blank" rel="noopener noreferrer">Lemeng Wang</a><sup>1</sup>,
+        <a href="https://scholar.google.com/citations?hl=en&user=tnatYhQAAAAJ" target="_blank" rel="noopener noreferrer">Jiacheng Hou</a><sup>1</sup>,
+        <a href="https://heendung.github.io/" target="_blank" rel="noopener noreferrer">Jihyung Kil</a><sup>2</sup>,
+        <a href="https://sites.google.com/view/wei-lun-harry-chao/home" target="_blank" rel="noopener noreferrer">Wei-Lun Chao</a><sup>3</sup>
+      </p>
+      <p class="equal">* Equal contribution</p>
 
-          <div>
-            <p style="font-size: 15px !important;">*Equal Contribution</p>
-            <p style="font-size: 15px !important;">{mai.145, chowdhury.150}@osu.edu</p>
-          </div>
-
-          <div class="column has-text-centered">
-            <div class="publication-links">
-              <!-- PDF Link. -->
-              <!---
-              <span class="link-block">
-                <a href="https://arxiv.org/pdf/2011.12948"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fas fa-file-pdf"></i>
-                  </span>
-                  <span>Paper</span>
-                </a>
-              </span>
-              -->
-              <span class="link-block">
-                <a href="https://arxiv.org/abs/2506.09082"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="ai ai-arxiv"></i>
-                  </span>
-                  <span>Arxiv</span>
-                </a>
-              </span>
-              <!-- Dataset Link. -->
-              <span class="link-block">
-                <a href=""
-                    class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fab fa-github"></i>
-                  </span>
-                  <span>Data(Coming Soon)</span>
-                </a>
-              </span>
-              
-              <!-- Code Link. -->
-              <span class="link-block">
-                <a href=""
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fab fa-github"></i>
-                  </span>
-                  <span>Code(Coming Soon)</span>
-                </a>
-              </span>
-            </div>
-          </div>
+      <div class="affiliation-logos" aria-label="Affiliation logos">
+        <div class="affiliation-logo-item">
+          <img src="assets/logo/The_Ohio_State_University_Logo.jpg" alt="The Ohio State University logo" />
+          <span><sup>1</sup>The Ohio State University</span>
+        </div>
+        <div class="affiliation-logo-item">
+          <img src="assets/logo/Adobe_Research_Logo.png" alt="Adobe Research logo" />
+          <span><sup>2</sup>Adobe Research</span>
+        </div>
+        <div class="affiliation-logo-item">
+          <img src="assets/logo/Boston_University_wordmark.svg" alt="Boston University logo" />
+          <span><sup>3</sup>Boston University</span>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-<!-- Figure_1-->
-<figure style="text-align: center;">
-  <img src="Figures/ava_every_sample-1.png" alt="14 AVA Samples" style="width: 900px; max-width: 1400px; height: auto; display: block; margin: 0 auto;">
-  <figcaption style="text-align: center;"><em>AVA-BENCH consists of 14 Atomic Visual Abilities (AVAs) that can be combined to address more
-    complex visual reasoning tasks.</em></figcaption>
-</figure>
 
-<section class="section">
-  <div class="container is-max-desktop">
-    <!-- Abstract. -->
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Abstract</h2>
-        <div class="content has-text-justified">
-          <p>
-            The rise of vision foundation models (VFMs) calls for systematic evaluation. A
-            common approach pairs VFMs with large language models (LLMs) as general-
-            purpose heads, followed by evaluation on broad Visual Question Answering (VQA)
-            benchmarks. However, this protocol has two key blind spots: (i) the instruction
-            tuning data may not align with VQA test distributions, meaning a wrong prediction
-            can stem from such data mismatch rather than a VFM’ visual shortcomings; (ii)
-            VQA benchmarks often require multiple visual abilities, making it hard to tell
-            whether errors stem from lacking all required abilities or just a single critical
-            one. To address these gaps, we introduce AVA-BENCH, the first benchmark that
-            explicitly disentangles 14 Atomic Visual Abilities (AVAs)—foundational skills like
-            localization, depth estimation, and spatial understanding that collectively support
-            complex visual reasoning tasks. By decoupling AVAs and matching training and
-            test distributions within each, AVA-BENCH pinpoints exactly where a VFM excels
-            or falters. Applying AVA-BENCH to leading VFMs thus reveals distinctive “ability
-            fingerprints,” turning VFM selection from educated guesswork into principled
-            engineering. Notably, we find that a 0.5B LLM yields similar VFM rankings as a
-            7B LLM while cutting GPU hours by 8×, enabling more efficient evaluation. By
-            offering a comprehensive and transparent benchmark, we hope AVA-BENCH lays
-            the foundation for the next generation of VFMs.
-          </p>
+      <div class="actions">
+        <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Mai_AVA-Bench_Atomic_Visual_Ability_Benchmark_for_Vision_Foundation_Models_CVPR_2026_paper.pdf">Paper</a>
+        <a href="https://github.com/OSU-MLB/AVA-Bench">Code</a>
+        <a href="https://huggingface.co/datasets/act13/AVA-Bench">Data</a>
+        <a href="https://buckeyemailosu-my.sharepoint.com/:f:/g/personal/chowdhury_150_buckeyemail_osu_edu/IgBo3zbMn_SfT5LZL0XBKg36AVCNA0stOGFZnu50AVBwFPE?e=bKzcCQ">Testing Data</a>
+      </div>
+      <p class="tldr"><strong>TL;DR:</strong> AVA-Bench is a diagnostic benchmark for Vision Foundation Models (VFMs) that breaks visual understanding into 14 Atomic Visual Abilities, 
+        such as localization, counting, depth, OCR, and spatial reasoning. Instead of asking which VFM is best overall, 
+        AVA-Bench reveals where each model excels or fails, enabling principled VFM selection for downstream applications.</p>
+      <hr class="section-divider" />
+
+      <section id="highlight" class="highlight-section" aria-label="Highlight">
+        <div class="highlight-banner">
+          <span class="highlight-badge">1</span>
+          <h3>Highlight</h3>
+        </div>
+
+        <div class="highlight-layout">
+          <figure class="highlight-main-figure">
+            <img src="assets/images/poster/poster_p01_10.jpg" alt="AVA-Bench overview with models and atomic visual abilities" />
+          </figure>
+
+          <div class="highlight-cards">
+            <article class="highlight-card">
+              <div class="highlight-card-title diagnosis">
+                <img src="assets/images/poster/poster_p01_12.png" alt="Diagnosis icon" />
+                <h4>Diagnosis</h4>
+              </div>
+              <p>14 AVAs pinpoint visual <strong>strengths</strong> and <strong>weaknesses</strong>.</p>
+            </article>
+
+            <article class="highlight-card">
+              <div class="highlight-card-title guided">
+                <img src="assets/images/poster/poster_p01_14.png" alt="Guided selection icon" />
+                <h4>Guided Selection</h4>
+              </div>
+              <p>Ability fingerprints reveal VFM <strong>fits</strong> for applications.</p>
+            </article>
+
+            <article class="highlight-card">
+              <div class="highlight-card-title efficient">
+                <img src="assets/images/poster/poster_p01_17.png" alt="Efficient and open icon" />
+                <h4>Efficient &amp; Open</h4>
+              </div>
+              <p><strong>Efficient</strong> evaluation and an <strong>open-source</strong> benchmark.</p>
+            </article>
+          </div>
+        </div>
+
+        <p class="highlight-footnote"><strong>AVAs are fundamental visual abilities</strong> (e.g., counting, localization, depth estimation), enabling complex visual reasoning tasks.</p>
+      </section>
+
+    </section>
+
+
+    <section id="motivation" class="section motivation-section">
+      <div class="motivation-banner">
+        <span class="motivation-badge">2</span>
+        <h2>Motivation</h2>
+      </div>
+
+      <div class="motivation-panel">
+        <h3>VFM Evaluation</h3>
+        <figure>
+          <img class="motivation-eval-image" src="assets/images/poster/poster_p01_19.png" alt="Traditional and LLM-based VFM evaluation pipelines" />
+        </figure>
+        <div class="motivation-points">
+          <p><strong>Traditional evaluation</strong> uses task-specific heads, such as linear probing or full fine-tuning, for each downstream task.</p>
+          <p><strong>LLM-based evaluation</strong> uses visual instruction tuning with LLMs, then tests VFMs on diverse VQA benchmarks.</p>
         </div>
       </div>
-    </div>
-    <!--/ Abstract. -->
-  </div>
-</section>
 
-<!-- Figure_2-->
-<figure style="text-align: center;">
-  <img src="Figures/sample_two_image.png" alt="14 AVA Samples" style="width: 900px; max-width: 1400px; height: auto; display: block; margin: 0 auto;">
-  <figcaption style="text-align: center;"><em>Visual Question Answering (VQA) often requires multiple atomic visual abilities (AVAs)
-    to answer a question.</em></figcaption>
-</figure>
-<br>
+      <div class="motivation-panel">
+        <h3>Two Blind Spots in LLM-based Evaluation</h3>
+        <div class="motivation-blind-grid">
+          <article class="motivation-blind-card">
+            <figure>
+              <img src="assets/images/poster/poster_p01_20.png" alt="Train-test mismatch in LLM-based VFM evaluation" />
+            </figure>
+            <p>A wrong prediction may arise from <strong>train-test mismatch</strong> rather than genuine visual deficiencies in a VFM.</p>
+          </article>
 
-
-
-<!-- Modified Highlights & Insights Section -->
-<section class="section">
-  <div class="container is-max-desktop">
-    <div class="column is-centered has-text-centered">
-      <h2 class="title is-3">Contributions</h2>
-      <!-- Flex container to hold the text and the figure side-by-side -->
-      <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start;">
-        <!-- Text content (list of contributions) -->
-        <div class="content has-text-justified" style="flex: 2; min-width: 300px; padding: 10px;">
-          <ul>
-            <li>
-              <strong>Systematic Benchmark of Visual Abilities</strong>: We identify critical blind spots in existing evaluation protocols and introduce AVA-BENCH, a systematic, diagnostic, and comprehensive <span style="color:red; font-weight:bold;">VFM evaluation benchmark covering 14 atomic visual abilities (AVAs)</span>, with carefully curated 218K samples with 26 datasets.
-            </li>
-            <li>
-              <strong>Actionable VFM Analysis</strong>: We conduct a detailed evaluation and insightful analysis of diverse leading VFMs, deriving actionable guidance for VFM selection in downstream applications such as customized MLLMs.
-            </li>
-            <li>
-              <strong>Lightweight, Open Evaluation Protocol</strong>: We release a resource-efficient evaluation protocol along with an open-source codebase to facilitate the development of the next generation of accountable and versatile VFMs.
-            </li>
-          </ul>
+          <article class="motivation-blind-card">
+            <figure>
+              <img src="assets/images/poster/poster_p01_21.png" alt="VQA question requiring multiple atomic visual abilities" />
+            </figure>
+            <p>VQA questions often require <strong>multiple abilities</strong> simultaneously, making it hard to attribute a failure to missing abilities or one <strong>single critical</strong> ability.</p>
+          </article>
         </div>
-        <!-- Figure with image and caption -->
-        <figure style="flex: 1; min-width: 250px; padding: 10px; text-align: center;">
-          <img src="Figures/sunburst_chart_final.png" alt="14 AVA Samples Description" style="width: 100%; height: auto; display: block; margin: 0 auto;">
-          <figcaption style="text-align: center;">Overall statistics of AVA-BENCH</figcaption>
+      </div>
+    </section>
+
+    <section id="benchmark" class="section benchmark-section">
+      <div class="benchmark-banner">
+        <span class="benchmark-badge">3</span>
+        <h2>AVA-Bench</h2>
+      </div>
+
+      <div class="benchmark-panel">
+        <h3>Atomic Visual Abilities</h3>
+        <div class="benchmark-copy benchmark-intro-copy">
+          <p><strong>AVA-Bench</strong> is the first systematic evaluation explicitly <strong>disentangling 14 Atomic Visual Abilities (AVAs)</strong> for VFMs.</p>
+          <p><strong>AVAs are fundamental perceptual capabilities</strong> that can be combined to address more complex visual reasoning tasks.</p>
+        </div>
+        <figure class="benchmark-ava-overview">
+          <img src="assets/images/poster/poster_p01_24.jpg" alt="Examples of 14 atomic visual abilities in AVA-Bench" />
         </figure>
       </div>
-    </div>
-  </div>
-</section>
 
-<section class="section">
-  <div class="container is-max-desktop">
-
-    <!-- Visual Effects. -->
-    <div class="column is-centered has-text-centered">
-      <h2 class="title is-3">Highlights of Insights</h2>
-      <figure style="text-align: center;">
-        <img src="Figures/image.png" alt="14 AVA Samples" style="width: 900px; max-width: 1400px; height: auto; display: block; margin: 0 auto;">
-        <figcaption style="text-align: center;">Performance comparison of VFMs across all AVAs. (Left) Language-Supervised VFMs with DINOv2
-          as a reference. (Right) Other VFMs with the SigLIP-2 as a reference.</figcaption>
-      </figure>  
-    </div>
-    <!--/ Visual Effects. -->
-    <!-- Flex container to hold the text and the figure side-by-side -->
-    <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start;">
-      <!-- Text content (list of contributions) -->
-      <div class="content has-text-justified" style="flex: 2; min-width: 300px; padding: 10px;">
-        <ul>
-          <li><strong>Language</strong>-supervised VFMs excel broadly across AVAs.</li>
-          <li><strong>All</strong> VFMs perform <strong>well</strong> in certain AVAs (<em>e.g.,</em> relative depth, object recognition).</li>
-          <li>Non-language-aligned VFMs consistently fail <strong>OCR</strong> tasks.</li>
-          <li>Even lower-performing VFMs excel in <strong>at least one</strong> AVA.</li>
-          <li>VFMs perform similarly for <strong>large</strong> objects. Poor performance in some VFMs is mainly due to struggles in <strong>small</strong> objects.</li>
-          <li>Composite task failures typically stem from specific AVA deficiencies rather than general visual incompetence. With Bounding box, all VFMs perform perfectly in spatial AVA; without them, models with weaker localization  perform worse</li>
-        </ul>
+      <div class="benchmark-panel benchmark-isolation">
+        <div class="benchmark-copy">
+          <h3>Designed to Isolate One Ability at a Time</h3>
+          <p>Each AVA comes with <strong>train-test-matched</strong> data.</p>
+          <p>Given an AVA, image-question pairs are carefully designed to test <strong>only that AVA</strong>.</p>
+          <p class="benchmark-emphasis">This eliminates the two blind spots and lets AVA-Bench <strong>pinpoint exactly where a VFM excels or falters</strong>.</p>
+        </div>
+        <figure class="benchmark-depth-example">
+          <img src="assets/images/slides/slide_p08_02.jpg" alt="Absolute depth example with provided car bounding box" />
+          <figcaption>Providing the car's bounding box removes localization from the question, isolating depth estimation.</figcaption>
+        </figure>
       </div>
-      <!-- Figure with image and caption -->
-      <figure style="flex: 1; min-width: 250px; padding: 10px; text-align: center;">
-        <img src="Figures/localization_vs_spatial.png" alt="14 AVA Samples Description" style="width: 100%; height: auto; display: block; margin: 0 auto;">
-        <figcaption style="text-align: center;"><em>Impact of bounding boxes on spatial reasoning performance.</em> </figcaption>
-      </figure>
-    </div>
-    <figure style="flex: 1; min-width: 250px; padding: 10px; text-align: center;">
-      <img src="Figures/Localization.png" alt="14 AVA Samples Description" style="width: 100%; height: auto; display: block; margin: 0 auto;">
-      <figcaption style="text-align: center;"><em>Detail results for localization for overall and different splits based on the ground-truth’s
-        bounding box size normalized by image size.</em> </figcaption>
-    </figure>
 
-  </div>
-</section>
+      <div class="benchmark-panel">
+        <h3>Scale, Coverage, and Quality Control</h3>
+        <div class="benchmark-stats-grid">
+          <figure>
+            <img src="assets/images/slides/slide_p09_05.png" alt="AVA-Bench statistics: 14 AVAs, 26 datasets, 218K image-question pairs" />
+          </figure>
+          <figure>
+            <img src="assets/images/poster/poster_p01_25.jpg" alt="AVA-Bench dataset composition sunburst chart" />
+          </figure>
+        </div>
+        <p class="benchmark-quality">AVA-Bench carefully controls dataset <strong>balance</strong>, <strong>object visibility</strong>, and <strong>annotation biases</strong>.</p>
+      </div>
+    </section>
 
+    <section id="pipeline" class="section pipeline-section">
+      <div class="pipeline-banner">
+        <span class="pipeline-badge">4</span>
+        <h2>Efficient Evaluation Pipeline</h2>
+      </div>
 
+      <div class="pipeline-panel">
+        <div class="pipeline-copy">
+          <p>Our evaluation follows an <strong>LLaVA-style interface</strong>, and the VFM remains frozen.</p>
+          <p>Following LLaVA's two-stage training (connector pretraining and instruction tuning), AVA-Bench adds a third stage: for each ability, train only the connector and a small <strong>LoRA</strong> module in the LLM, then evaluate on that ability-specific test set.</p>
+        </div>
+        <figure class="pipeline-diagram">
+          <img src="assets/images/slides/slide_p10_02.png" alt="Three-stage AVA-Bench evaluation pipeline" />
+        </figure>
+      </div>
 
-<section class="section" id="BibTeX">
-  <div class="container is-max-desktop content">
-    <h2 class="title">BibTeX</h2>
-    <pre><code>
-@article{mai2025ava,
-  title={AVA-Bench: Atomic Visual Ability Benchmark for Vision Foundation Models},
-  author={Mai, Zheda and Chowdhury, Arpita and Wang, Zihe and Jeon, Sooyoung and Wang, Lemeng and Hou, Jiacheng and Kil, Jihyung and Chao, Wei-Lun},
-  journal={arXiv preprint arXiv:2506.09082},
-  year={2025}
-}
-    </code></pre>
-  </div>
-</section>
-
-<footer class="footer">
-  <div class="container">
-    <div class="content has-text-centered">
-      <a class="icon-link" href="./static/videos/nerfies_paper.pdf">
-        <i class="fas fa-file-pdf"></i>
-      </a>
-      <a class="icon-link" href="https://github.com/keunhong" class="external-link" disabled>
-        <i class="fab fa-github"></i>
-      </a>
-    </div>
-    <div class="columns is-centered">
-      <div class="column is-8">
-        <div class="content">
-          <p>
-            This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">
-            Creative Commons Attribution-ShareAlike 4.0 International License</a>.
-          </p>
-          <p>
-            This means you are free to borrow the <a href="https://github.com/nerfies/nerfies.github.io">source code</a> of this website,
-            we just ask that you link back to this page in the footer.
-            Please remember to remove the analytics code included in the header of the website which
-            you do not want on your website.
-          </p>
+      <div class="pipeline-efficiency">
+        <p>A heavyweight LLM may <strong>NOT</strong> be required for reliable comparative evaluations.</p>
+        <div class="pipeline-callout">
+          <div><strong>0.5B</strong><span>Qwen2 LLM</span></div>
+          <div><strong>~8x</strong><span>Lower GPU hours</span></div>
+          <p>Preserves similar relative VFM rankings to a 7B Vicuna.</p>
         </div>
       </div>
-    </div>
-  </div>
-</footer>
 
+      <figure class="pipeline-scatter">
+        <img src="assets/images/slides/slide_p10_03.jpg" alt="0.5B versus 7B evaluator ranking consistency scatter plots" />
+        <figcaption>Qwen2-0.5B and Vicuna-1.5-7B preserve similar relative VFM rankings across task groups.</figcaption>
+      </figure>
+    </section>
+
+    <section id="findings" class="section findings-section">
+      <div class="findings-banner">
+        <span class="findings-badge">5</span>
+        <h2>Key Findings</h2>
+      </div>
+
+      <article class="finding-panel">
+        <h3>Overall Findings</h3>
+        <figure class="finding-heatmap">
+          <div class="annotated-figure annotated-heatmap">
+            <img src="assets/images/poster/poster_p01_05.jpg" alt="Heatmap of VFM ranks over AVAs with highlighted best model-ability matches" />
+            <span class="heatmap-box heatmap-box-depth" aria-hidden="true"></span>
+            <span class="heatmap-box heatmap-box-spatial" aria-hidden="true"></span>
+            <span class="heatmap-box heatmap-box-orientation" aria-hidden="true"></span>
+            <span class="heatmap-box heatmap-box-color" aria-hidden="true"></span>
+          </div>
+          <figcaption>Per-AVA ranking exposes each model's strengths, weaknesses, and standout abilities.</figcaption>
+        </figure>
+
+        <div class="finding-cards finding-cards-horizontal">
+          <article class="finding-card">
+            <img src="assets/images/poster/poster_p01_29.png" alt="" aria-hidden="true" />
+            <p>Each VFM has an <strong>AVA fingerprint</strong>.</p>
+          </article>
+          <article class="finding-card">
+            <img src="assets/images/poster/poster_p01_30.png" alt="" aria-hidden="true" />
+            <p><strong>Language-supervised VFMs</strong> excel broadly across AVAs.</p>
+          </article>
+          <article class="finding-card">
+            <img src="assets/images/poster/poster_p01_31.png" alt="" aria-hidden="true" />
+            <p>Even weaker VFMs perform well in <strong>at least one AVA</strong>.</p>
+          </article>
+        </div>
+      </article>
+
+      <article class="finding-panel">
+        <h3>Diagnostics Reveal Failure Source</h3>
+        <p class="finding-lead">Composite task failures typically stem from specific AVA deficiencies rather than general visual incompetence.</p>
+
+        <div class="diagnostic-grid">
+          <article class="diagnostic-case">
+            <div class="diagnostic-example">
+              <img class="diagnostic-photo" src="assets/images/poster/poster_p01_32.jpg" alt="Dog and plane image with red dog box and blue plane box" />
+              <div class="diagnostic-question">
+                <p>Where is the dog <span class="red-text">(annotated by the red box)</span> located with respect to the plane <span class="blue-text">(annotated by the blue box)</span>?</p>
+                <p>A. Left above B. Left below C. Right above D. Right below.</p>
+              </div>
+            </div>
+
+            <figure class="diagnostic-chart">
+              <div class="annotated-figure diagnostic-chart-wrap">
+                <img src="assets/images/poster/poster_p01_04.png" alt="Spatial task scores when bounding boxes are provided" />
+                <span class="diagnostic-highlight diagnostic-highlight-with-box" aria-hidden="true"></span>
+              </div>
+              <figcaption>With boxes provided, the task isolates spatial reasoning and performance remains high.</figcaption>
+            </figure>
+          </article>
+
+          <article class="diagnostic-case">
+            <div class="diagnostic-example">
+              <img class="diagnostic-photo diagnostic-photo-plain" src="assets/images/slides/slide_p14_01.jpg" alt="Dog and plane image without bounding boxes" />
+              <div class="diagnostic-question">
+                <p>Where is the dog located with respect to the plane?</p>
+                <p>A. Left above B. Left below C. Right above D. Right below.</p>
+              </div>
+            </div>
+
+            <figure class="diagnostic-chart">
+              <div class="annotated-figure diagnostic-chart-wrap">
+                <img src="assets/images/poster/poster_p01_04.png" alt="Spatial and localization scores after removing bounding boxes" />
+                <span class="diagnostic-highlight diagnostic-highlight-spatial" aria-hidden="true"></span>
+                <span class="diagnostic-highlight diagnostic-highlight-localization" aria-hidden="true"></span>
+              </div>
+              <figcaption>Without boxes, the same composite question becomes bottlenecked by localization.</figcaption>
+            </figure>
+          </article>
+        </div>
+      </article>
+
+      <article class="finding-panel">
+        <h3>Subgroup Analyses Can Reveal Hidden Patterns</h3>
+        <div class="subgroup-layout">
+          <figure class="subgroup-chart">
+            <div class="annotated-figure subgroup-chart-wrap">
+              <img src="assets/images/paper/paper_p08_02.png" alt="Localization performance by object size subgroup" />
+              <span class="subgroup-highlight subgroup-highlight-small" aria-hidden="true"></span>
+              <span class="subgroup-highlight subgroup-highlight-large" aria-hidden="true"></span>
+            </div>
+            <figcaption>0.1 means the bounding box size is 10% of the image size.</figcaption>
+          </figure>
+
+          <div class="subgroup-copy">
+            <p><strong class="large-object">Large objects:</strong> similar performance across VFMs.</p>
+            <p><strong class="small-object">Small objects:</strong> primary performance bottleneck.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="insights" class="section">
+      <h2>Insights and Practical Selection</h2>
+      <p>
+        While MLLM
+          have demonstrated remarkable versatility, they are not universally effective in all scenarios, especially in specialized
+          domains. Thus, there is a growing necessity for developing specialized MLLMs. Currently, selecting
+          appropriate VFMs for such customized MLLMs remains
+          largely heuristic. Our work provides actionable
+          insights that transform this selection process from heuristic
+          guesswork into principled engineering. By clearly identifying AVA-specific strengths and weaknesses, practitioners
+          can now systematically choose VFMs to precisely address
+          the particular visual demands of targeted downstream tasks.
+          Moreover, AVA-BENCH represents a critical step towards
+          developing next-generation VFMs by providing a systematic, diagnostic, and comprehensive evaluation framework.
+          This benchmark enables VFM developers to accurately pin-point specific deficiencies and implement targeted improvements, fostering the creation of more robust, versatile, and
+          well-rounded VFMs in the future.
+      </p>
+      <figure class="insights-selection-figure">
+        <img src="assets/images/slides/slide_p17_02.jpg" alt="From AVA demands to principled VFM selection" />
+        <figcaption>From heuristic VFM choice to principled AVA-driven selection.</figcaption>
+      </figure>
+
+      <div class="takeaway">
+        <h3>Final Takeaway</h3>
+        <p>
+          AVA-Bench makes VFM choice diagnosable, actionable, and efficient by isolating what each model can truly do.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button id="lightbox-close" aria-label="Close image preview">Close</button>
+    <img id="lightbox-image" alt="Expanded preview" />
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
